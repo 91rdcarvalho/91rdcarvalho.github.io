@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Ricardo Carvalho: data scientist and AI researcher (PhD student, FEUP) building LLM, NLP and multi-agent systems.">
     <title>Portfolio - Ricardo Carvalho</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <link rel="stylesheet" href="style.css">
@@ -30,6 +31,26 @@
                 <h2 class="section-title">My Projects</h2>
             </div>
             <section id="projects">
+                <div class="project-box">
+                    <h3><a href="https://github.com/91rdcarvalho/pt-parliament-mcp">Portuguese Parliament MCP Server</a></h3>
+                    <p>An MCP (Model Context Protocol) server that lets AI assistants such as Claude answer questions about the Portuguese Parliament from the official open data: legislative initiatives, how each party voted, and how often two parties vote together. Ask <em>"Do PS and Chega ever agree on housing?"</em> and the assistant answers from the voting records, citing the initiatives it used. It grew out of my PhD research on AI for political text analysis, and initiatives can be tagged with Manifesto Project policy categories predicted by ManifestoBERTa.</p>
+                    <div class="project-details">
+                        <figure class="mcp-example">
+                            <p class="mcp-q">"How often do PS and PSD vote the same way?"</p>
+                            <p class="mcp-call">&rarr; voting_agreement(party_a="PS", party_b="PSD")</p>
+                            <p class="mcp-a">40% of 5,363 votes since 2019, falling from 50% (XIV legislature) to 30% (XVII).</p>
+                        </figure>
+                        <ul>
+                            <p><strong>Main tasks:</strong></p>
+                            <li><strong>Data pipeline:</strong> Downloader for the Parliament open-data portal and a parser for 8,600+ initiatives and 10,000+ votes, including roll-call votes and deputies who broke ranks, loaded into SQLite with FTS5 full-text search.</li>
+                            <li><strong>Agent tools:</strong> Five read-only tools (search, initiative details, per-party votes, party voting records, voting agreement), resources and a prompt, with typed, structured outputs.</li>
+                            <li><strong>Evaluation:</strong> 35 agent scenarios (question &rarr; expected tool &rarr; checked answer) on a real-data sample, plus 55 unit and protocol tests.</li>
+                            <li><strong>Engineering:</strong> Packaged CLI, GitHub Actions CI on Python 3.10&ndash;3.13, and setup instructions for Claude Desktop.</li>
+                            <p><strong>Tools:</strong> Python, MCP Python SDK, Pydantic, SQLite (FTS5), pytest, GitHub Actions</p>
+                        </ul>
+                    </div>
+                    <p><a href="https://github.com/91rdcarvalho/pt-parliament-mcp">View on GitHub</a></p>
+                </div>
                 <div class="project-box">
                     <h3><a href="airbnb.html">Prices of Airbnb in Europe</a></h3>
                     <div class="airbnb-container">
@@ -66,8 +87,12 @@
             <div class="about-container">
                 <img src="Images/Foto_eu.jpg" alt="Ricardo Carvalho">
                 <div class="about-text">
-                    <h3>Ricardo Carvalho | Data Scientist</h3>
-                    <p>As I begin my second year in a Master's program in Modeling, Data Analysis, and Decision Support Systems at FEP - School of Economics and Management of the University of Porto, I am excited to continue my career as a Data Scientist. My academic journey, combined with my professional experience as a Co-founder and Coordinator of Data Analytics and Digital Marketing at Agencia Soen, has equipped me with a strong foundation in data analysis, statistical modeling, and digital marketing strategies. I have honed my skills in Python, R, Power BI, and Google Looker Studio, allowing me to efficiently analyze and interpret complex data sets to drive informed decision-making. With a passion for transforming data into actionable insights, I am eager to contribute to a dynamic team and leverage my expertise to solve real-world problems and create value through data science.</p>
+                    <h3>Ricardo Carvalho | Data Scientist &amp; AI Researcher</h3>
+                    <p>I build applied AI systems with LLMs, NLP and multi-agent workflows, coming from a background in statistics and data analysis. I am a PhD student at FEUP (University of Porto), researching AI for political text analysis and multi-agent systems.</p>
+                    <p>I completed the European Master in Official Statistics (EMOS) in Modeling, Data Analysis and Decision Support Systems at the University of Porto, with a final grade of 18/20. My dissertation came from a research internship at Statistics Portugal, where I built a prototype that automates disclosure-risk assessment with LLMs and machine learning. It was graded 20/20 and published at CISTI 2025.</p>
+                    <p>I am also a research fellow at FEP, designing multi-agent systems that combine LLM-based data structuring with predictive and matching models for procurement and production management.</p>
+                    <p>I co-founded Agencia Soen, where I have led data-driven projects for 60+ organisations in several countries. An earlier Master's in Marketing and Communication still shapes how I work: start from the decision the data has to support.</p>
+                    <p><strong>Skills:</strong> Python, LLMs and agents, NLP and transformers, MCP, SQL, statistical modelling, R</p>
                 </div>
             </div>
         </div>
@@ -79,8 +104,8 @@
     <!-- Footer Section -->
     <footer id="contact">
         <h2>Contact Me</h2>
-        <p><i class="fas fa-phone"></i> Phone: 961078856</p>
-        <p><i class="fas fa-envelope"></i> E-mail: 91r.dcarvalho@gmail.com</p>
+        <p><i class="fas fa-envelope"></i> E-mail: <a href="mailto:91r.dcarvalho@gmail.com">91r.dcarvalho@gmail.com</a></p>
+        <p><i class="fab fa-github"></i> GitHub: <a href="https://github.com/91rdcarvalho">github.com/91rdcarvalho</a></p>
     </footer>
 </body>
 </html>
