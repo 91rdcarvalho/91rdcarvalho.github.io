@@ -3,101 +3,147 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ricardo Carvalho · Data Scientist &amp; AI Researcher</title>
     <meta name="description" content="Ricardo Carvalho: data scientist and AI researcher (PhD student, FEUP) building LLM, NLP and multi-agent systems.">
-    <title>Portfolio - Ricardo Carvalho</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <link rel="stylesheet" href="style.css">
     <link rel="icon" href="favicon.png" type="image/png">
     <link rel="icon" href="favicon.ico" type="image/x-icon">
 </head>
 <body>
-    <header>
-        <h1><a href="index.html">Portfolio</a></h1>
-        <nav>
-            <ul>
-                <li><a href="#about">About</a></li>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-        </nav>
+    <header class="site-header">
+        <div class="container">
+            <a class="brand" href="index.html">Ricardo Carvalho</a>
+            <nav class="site-nav" aria-label="Main">
+                <a href="#projects">Projects</a>
+                <a href="#about">About</a>
+                <a href="#contact" class="nav-optional">Contact</a>
+                <a href="https://github.com/91rdcarvalho" aria-label="GitHub"><i class="fab fa-github"></i></a>
+            </nav>
+        </div>
     </header>
 
-    <!-- About Section with float-right layout -->
-    <div class="main-content">
-
-        <!-- Projects Section -->
-        <div class="section-container projects-section">
-            <div class="section-title-wrapper">
-                <h2 class="section-title">My Projects</h2>
+    <main>
+        <!-- Hero -->
+        <section class="hero">
+            <div class="container">
+                <img class="hero-photo" src="Images/Foto_eu.jpg" alt="Ricardo Carvalho">
+                <div>
+                    <p class="eyebrow">Data Scientist &amp; AI Researcher</p>
+                    <h1>Applied AI with LLMs, NLP and agents</h1>
+                    <p class="hero-lead">I build AI systems on a background in statistics and data analysis. PhD student at FEUP, University of Porto, researching AI for political text analysis and multi-agent systems.</p>
+                    <div class="button-row">
+                        <a class="button" href="https://github.com/91rdcarvalho"><i class="fab fa-github"></i> GitHub</a>
+                        <a class="button secondary" href="mailto:91r.dcarvalho@gmail.com"><i class="fas fa-envelope"></i> Email me</a>
+                    </div>
+                </div>
             </div>
-            <section id="projects">
-                <div class="project-box">
+        </section>
+
+        <!-- Projects -->
+        <section id="projects" class="section">
+            <div class="container">
+                <h2 class="section-title">Projects</h2>
+                <p class="section-intro">Selected work in AI engineering and data analysis.</p>
+
+                <article class="card">
                     <h3><a href="https://github.com/91rdcarvalho/pt-parliament-mcp">Portuguese Parliament MCP Server</a></h3>
-                    <p>An MCP (Model Context Protocol) server that lets AI assistants such as Claude answer questions about the Portuguese Parliament from the official open data: legislative initiatives, how each party voted, and how often two parties vote together. Ask <em>"Do PS and Chega ever agree on housing?"</em> and the assistant answers from the voting records, citing the initiatives it used. It grew out of my PhD research on AI for political text analysis, and initiatives can be tagged with Manifesto Project policy categories predicted by ManifestoBERTa.</p>
-                    <div class="project-details">
+                    <p class="card-meta">AI engineering · Open source · 2026</p>
+                    <p class="card-summary">An MCP (Model Context Protocol) server that lets AI assistants such as Claude answer questions about the Portuguese Parliament from the official open data: legislative initiatives, how each party voted, and how often two parties vote together. Ask <em>"Do PS and Chega ever agree on housing?"</em> and the assistant answers from the voting records, citing the initiatives it used. It grew out of my PhD research on AI for political text analysis, and initiatives can be tagged with Manifesto Project policy categories predicted by ManifestoBERTa.</p>
+
+                    <div class="card-body">
                         <figure class="mcp-example">
                             <p class="mcp-q">"How often do PS and PSD vote the same way?"</p>
                             <p class="mcp-call">&rarr; voting_agreement(party_a="PS", party_b="PSD")</p>
                             <p class="mcp-a">40% of 5,363 votes since 2019, falling from 50% (XIV legislature) to 30% (XVII).</p>
                         </figure>
-                        <ul>
-                            <p><strong>Main tasks:</strong></p>
-                            <li><strong>Data pipeline:</strong> Downloader for the Parliament open-data portal and a parser for 8,600+ initiatives and 10,000+ votes, including roll-call votes and deputies who broke ranks, loaded into SQLite with FTS5 full-text search.</li>
-                            <li><strong>Agent tools:</strong> Five read-only tools (search, initiative details, per-party votes, party voting records, voting agreement), resources and a prompt, with typed, structured outputs.</li>
-                            <li><strong>Evaluation:</strong> 35 agent scenarios (question &rarr; expected tool &rarr; checked answer) on a real-data sample, plus 55 unit and protocol tests.</li>
-                            <li><strong>Engineering:</strong> Packaged CLI, GitHub Actions CI on Python 3.10&ndash;3.13, and setup instructions for Claude Desktop.</li>
-                            <p><strong>Tools:</strong> Python, MCP Python SDK, Pydantic, SQLite (FTS5), pytest, GitHub Actions</p>
-                        </ul>
-                    </div>
-                    <p><a href="https://github.com/91rdcarvalho/pt-parliament-mcp">View on GitHub</a></p>
-                </div>
-                <div class="project-box">
-                    <h3><a href="airbnb.html">Prices of Airbnb in Europe</a></h3>
-                    <div class="airbnb-container">
-                        <p>This study examines the economic capability of Europeans to afford accommodations within their own capitals, focusing on the disparities in purchasing power and accommodation costs across EU and EFTA countries. Utilizing data from Eurostat and Airbnb, we integrated economic indicators with real-time accommodation prices to provide a comprehensive analysis. The findings indicate a strong correlation between GDP per capita and accommodation prices, with wealthier countries generally exhibiting higher prices. Significant disparities were observed in the ability of citizens from different countries to afford domestic tourism, with Southern and Eastern European nations facing the greatest challenges. 
-                        </p>
-                        <div class="project-details">
-                            <img src="Images/Prices apartment.png" alt="Average prices of an apartment in an Airbnb in European Capitals">
-                            <ul>
-                                <p><strong>Main tasks:</strong></p>
-                                <li><strong>Data Collection:</strong> Web scraping Airbnb data and using the Eurostat API for economic indicators.</li>
-                                <li><strong>Data Cleaning and Integration:</strong> Merging and processing datasets from Airbnb and Eurostat for a comprehensive analysis.</li>
-                                <li><strong>Statistical Analysis:</strong> Examining correlations between GDP per capita and accommodation prices.</li>
-                                <li><strong>Data Visualization:</strong> Creating charts and maps to visualize disparities in accommodation costs and purchasing power across Europe.</li>
-                                <p><strong>Tools:</strong> Python, Selenium, Beautiful Soup, Pandas, Matplotlib, Seaborn, Geopandas</p>
+                        <div>
+                            <p class="label">Main tasks</p>
+                            <ul class="task-list">
+                                <li><strong>Data pipeline:</strong> downloader for the Parliament open-data portal and a parser for 8,600+ initiatives and 10,000+ votes, including roll-call votes and deputies who broke ranks, loaded into SQLite with FTS5 full-text search.</li>
+                                <li><strong>Agent tools:</strong> five read-only tools (search, initiative details, per-party votes, party voting records, voting agreement), resources and a prompt, with typed, structured outputs.</li>
+                                <li><strong>Evaluation:</strong> 35 agent scenarios (question &rarr; expected tool &rarr; checked answer) on a real-data sample, plus 55 unit and protocol tests.</li>
+                                <li><strong>Engineering:</strong> packaged CLI, GitHub Actions CI on Python 3.10&ndash;3.13, and setup instructions for Claude Desktop.</li>
                             </ul>
                         </div>
                     </div>
-                    <p><a href="airbnb.html">More info</a></p>
-                </div>
-                
-            </section>
-        </div>
-    
-        <!-- About Section -->
-        <div class="section-container about-section">
-            <div class="about-container">
-                <img src="Images/Foto_eu.jpg" alt="Ricardo Carvalho">
+
+                    <div class="card-footer">
+                        <ul class="tags" aria-label="Tools">
+                            <li>Python</li><li>MCP Python SDK</li><li>Pydantic</li><li>SQLite / FTS5</li><li>pytest</li><li>GitHub Actions</li>
+                        </ul>
+                        <a class="button small" href="https://github.com/91rdcarvalho/pt-parliament-mcp"><i class="fab fa-github"></i> View on GitHub</a>
+                    </div>
+                </article>
+
+                <article class="card">
+                    <h3><a href="airbnb.html">Prices of Airbnb in Europe</a></h3>
+                    <p class="card-meta">Data analysis · Master's project</p>
+                    <p class="card-summary">How affordable is it for Europeans to stay in their own capital? This study combines Eurostat economic indicators with Airbnb prices scraped across EU and EFTA capitals. Prices correlate strongly with GDP per capita, and residents of Southern and Eastern European countries face the biggest barriers to domestic tourism.</p>
+
+                    <div class="card-body">
+                        <div class="card-visual">
+                            <img src="Images/Prices apartment.png" alt="Average price of an Airbnb apartment in European capitals">
+                        </div>
+                        <div>
+                            <p class="label">Main tasks</p>
+                            <ul class="task-list">
+                                <li><strong>Data collection:</strong> web scraping Airbnb listings and using the Eurostat API for economic indicators.</li>
+                                <li><strong>Cleaning and integration:</strong> merging the Airbnb and Eurostat datasets into one analysis-ready table.</li>
+                                <li><strong>Statistical analysis:</strong> correlations between GDP per capita and accommodation prices.</li>
+                                <li><strong>Visualisation:</strong> charts and maps of accommodation costs and purchasing power across Europe.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="card-footer">
+                        <ul class="tags" aria-label="Tools">
+                            <li>Python</li><li>Selenium</li><li>Beautiful Soup</li><li>Pandas</li><li>Matplotlib</li><li>Seaborn</li><li>GeoPandas</li>
+                        </ul>
+                        <a class="button small secondary" href="airbnb.html">Read more &rarr;</a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- About -->
+        <section id="about" class="section alt">
+            <div class="container about-grid">
                 <div class="about-text">
-                    <h3>Ricardo Carvalho | Data Scientist &amp; AI Researcher</h3>
+                    <h2 class="section-title">About</h2>
                     <p>I build applied AI systems with LLMs, NLP and multi-agent workflows, coming from a background in statistics and data analysis. I am a PhD student at FEUP (University of Porto), researching AI for political text analysis and multi-agent systems.</p>
                     <p>I completed the European Master in Official Statistics (EMOS) in Modeling, Data Analysis and Decision Support Systems at the University of Porto, with a final grade of 18/20. My dissertation came from a research internship at Statistics Portugal, where I built a prototype that automates disclosure-risk assessment with LLMs and machine learning. It was graded 20/20 and led to two published papers.</p>
                     <p>Until November 2026, I was a research fellow at FEP, designing multi-agent systems that combine LLM-based data structuring with predictive and matching models for procurement and production management.</p>
                     <p>I co-founded Agencia Soen, where I have led data-driven projects for 60+ organisations in several countries. An earlier Master's in Marketing and Communication still shapes how I work: start from the decision the data has to support.</p>
-                    <p><strong>Skills:</strong> Python, LLMs and agents, NLP and transformers, MCP, SQL, statistical modelling, R</p>
                 </div>
+                <aside class="about-aside">
+                    <p class="label">Skills</p>
+                    <ul class="tags">
+                        <li>Python</li><li>LLMs &amp; agents</li><li>NLP / transformers</li><li>MCP</li><li>SQL</li><li>Statistical modelling</li><li>R</li>
+                    </ul>
+                    <p class="label">Education</p>
+                    <ul class="fact-list">
+                        <li>PhD student, FEUP</li>
+                        <li>MSc EMOS, University of Porto (18/20)</li>
+                        <li>MSc Marketing and Communication</li>
+                    </ul>
+                </aside>
             </div>
+        </section>
+    </main>
+
+    <footer id="contact" class="site-footer">
+        <div class="container">
+            <h2>Get in touch</h2>
+            <ul class="contact-list">
+                <li><i class="fas fa-envelope"></i><a href="mailto:91r.dcarvalho@gmail.com">91r.dcarvalho@gmail.com</a></li>
+                <li><i class="fab fa-github"></i><a href="https://github.com/91rdcarvalho">github.com/91rdcarvalho</a></li>
+            </ul>
+            <p class="copyright">&copy; 2026 Ricardo Carvalho</p>
         </div>
-        
-    </div>
-
-    <script src="script.js"></script>
-
-    <!-- Footer Section -->
-    <footer id="contact">
-        <h2>Contact Me</h2>
-        <p><i class="fas fa-envelope"></i> E-mail: <a href="mailto:91r.dcarvalho@gmail.com">91r.dcarvalho@gmail.com</a></p>
-        <p><i class="fab fa-github"></i> GitHub: <a href="https://github.com/91rdcarvalho">github.com/91rdcarvalho</a></p>
     </footer>
 </body>
 </html>

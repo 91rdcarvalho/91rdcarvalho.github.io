@@ -3,73 +3,77 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Airbnb index</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <title>Prices of Airbnb in Europe · Ricardo Carvalho</title>
+    <meta name="description" content="How capable are Europeans of paying for accommodation in their own capitals? A data analysis combining Airbnb prices and Eurostat indicators.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <link rel="stylesheet" href="style.css">
     <link rel="icon" href="favicon.png" type="image/png">
     <link rel="icon" href="favicon.ico" type="image/x-icon">
-    
 </head>
 <body>
-    <header>
-        <h1><a href="index.html">Portfolio</a></h1>
-        <nav>
-            <ul>
-                <li><a href="#about">About</a></li>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-        </nav>
+    <header class="site-header">
+        <div class="container">
+            <a class="brand" href="index.html">Ricardo Carvalho</a>
+            <nav class="site-nav" aria-label="Main">
+                <a href="index.html#projects">Projects</a>
+                <a href="index.html#about">About</a>
+                <a href="#contact" class="nav-optional">Contact</a>
+                <a href="https://github.com/91rdcarvalho" aria-label="GitHub"><i class="fab fa-github"></i></a>
+            </nav>
+        </div>
     </header>
-    <div class="main-content">
 
-        <!-- Projects Section -->
-        <div class="section-container projects-section">
-            <div class="section-title-wrapper">
-                <h2 class="section-title">How capable are Europeans of paying for accommodations?</h2>
+    <main>
+        <section class="page-header">
+            <div class="container">
+                <a class="back-link" href="index.html#projects">&larr; All projects</a>
+                <p class="eyebrow">Data analysis · Master's project</p>
+                <h1>Prices of Airbnb in Europe</h1>
+                <p class="hero-lead">How capable are Europeans of paying for accommodation in their own capitals?</p>
             </div>
-            <section id="projects">
-                <div class="project-box">
-                    <h3>Prices of Airbnb in Europe</h3>
-                    <div class="airbnb-container">
-                        <p>This study examines the economic capability of Europeans to afford accommodations within their own capitals, focusing on the disparities in purchasing power and accommodation costs across EU and EFTA countries. Utilizing data from Eurostat and Airbnb, we integrated economic indicators with real-time accommodation prices to provide a comprehensive analysis. The findings indicate a strong correlation between GDP per capita and accommodation prices, with wealthier countries generally exhibiting higher prices. Significant disparities were observed in the ability of citizens from different countries to afford domestic tourism, with Southern and Eastern European nations facing the greatest challenges. 
-                        </p>
-                            <img src="Images/Prices apartment.png" alt="Average prices of an apartment in an Airbnb in European Capitals">
-                            <img src="Images/density_plots.png" alt="Density plots of prices of Airbnb in European Capitals">
-                    </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <div class="prose">
+                    <p>This study examines whether Europeans can afford accommodation in their own capitals, focusing on the gap between purchasing power and accommodation costs across EU and EFTA countries. Using data from Eurostat and Airbnb, we combined economic indicators with real-time accommodation prices.</p>
+                    <p>Prices are strongly correlated with GDP per capita, with wealthier countries generally showing higher prices. But the ability to afford domestic tourism differs widely between countries: residents of Southern and Eastern European countries face the greatest challenges.</p>
                 </div>
-                <div class="project-box">
-                    <h3>Prices vs Gdp per capita Index</a></h3>
-                    <div class="airbnb-container">
-                        <div class="project-details">
-                            <img src="Images/contry_vs_country.png" alt="Cmoparison of the ratio between countries">
-                        </div>
-                    </div>
-                </div>
-                
-            </section>
-        </div>
-    
-        <!-- About Section -->
-        <div class="section-container about-section">
-            <div class="about-container">
-                <img src="Images/Foto_eu.jpg" alt="Ricardo Carvalho">
-                <div class="about-text">
-                    <h3>Ricardo Carvalho | Data Scientist</h3>
-                    <p>As I begin my second year in a Master's program in Modeling, Data Analysis, and Decision Support Systems at FEP - School of Economics and Management of the University of Porto, I am excited to continue my career as a Data Scientist. My academic journey, combined with my professional experience as a Co-founder and Coordinator of Data Analytics and Digital Marketing at Agencia Soen, has equipped me with a strong foundation in data analysis, statistical modeling, and digital marketing strategies. I have honed my skills in Python, R, Power BI, and Google Looker Studio, allowing me to efficiently analyze and interpret complex data sets to drive informed decision-making. With a passion for transforming data into actionable insights, I am eager to contribute to a dynamic team and leverage my expertise to solve real-world problems and create value through data science.</p>
-                </div>
+
+                    <figure class="figure">
+                        <img src="Images/Prices apartment.png" alt="Average price of an Airbnb apartment in European capitals">
+                        <figcaption>Average price of an Airbnb apartment in European capitals.</figcaption>
+                    </figure>
+                    <figure class="figure figure-tall">
+                        <img src="Images/density_plots.png" alt="Density plots of Airbnb prices in European capitals">
+                        <figcaption>Distribution of Airbnb prices by capital.</figcaption>
+                    </figure>
+
+                <figure class="figure">
+                    <img src="Images/contry_vs_country.png" alt="Ratio of accommodation prices to GDP per capita, compared between countries">
+                    <figcaption>Prices vs. GDP per capita index: how accommodation costs compare with purchasing power across countries.</figcaption>
+                </figure>
+
+                <p class="label">Tools</p>
+                <ul class="tags">
+                    <li>Python</li><li>Selenium</li><li>Beautiful Soup</li><li>Pandas</li><li>Matplotlib</li><li>Seaborn</li><li>GeoPandas</li>
+                </ul>
             </div>
+        </section>
+    </main>
+
+    <footer id="contact" class="site-footer">
+        <div class="container">
+            <h2>Get in touch</h2>
+            <ul class="contact-list">
+                <li><i class="fas fa-envelope"></i><a href="mailto:91r.dcarvalho@gmail.com">91r.dcarvalho@gmail.com</a></li>
+                <li><i class="fab fa-github"></i><a href="https://github.com/91rdcarvalho">github.com/91rdcarvalho</a></li>
+            </ul>
+            <p class="copyright">&copy; 2026 Ricardo Carvalho</p>
         </div>
-        
-    </div>
-
-    <script src="script.js"></script>
-
-    <!-- Footer Section -->
-    <footer id="contact">
-        <h2>Contact Me</h2>
-        <p><i class="fas fa-envelope"></i> E-mail: 91r.dcarvalho@gmail.com</p>
     </footer>
-    <script src="script.js"></script>
 </body>
 </html>
