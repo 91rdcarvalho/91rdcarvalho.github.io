@@ -3,145 +3,147 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ricardo Carvalho · Data Scientist &amp; AI Researcher</title>
-    <meta name="description" content="Ricardo Carvalho: data scientist and AI researcher (PhD student, FEUP) building LLM, NLP and multi-agent systems.">
+    <title>Ricardo Carvalho · AI researcher and developer</title>
+    <meta name="description" content="Ricardo Carvalho: AI researcher and developer, PhD student in Informatics Engineering (AI) at FEUP. LLM-powered applications and multi-agent systems, applied across fields.">
+    <meta property="og:title" content="Ricardo Carvalho · AI researcher and developer">
+    <meta property="og:description" content="LLM-powered applications and multi-agent systems, applied to official statistics, industry, politics and more.">
+    <meta property="og:image" content="https://91rdcarvalho.github.io/Images/Foto_eu.jpg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400&display=swap">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
     <link rel="stylesheet" href="style.css">
-    <link rel="icon" href="favicon.png" type="image/png">
-    <link rel="icon" href="favicon.ico" type="image/x-icon">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="favicon.png" type="image/png" sizes="32x32">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
 </head>
 <body>
     <header class="site-header">
-        <div class="container">
-            <a class="brand" href="index.html">Ricardo Carvalho</a>
-            <nav class="site-nav" aria-label="Main">
-                <a href="#projects">Projects</a>
-                <a href="#about">About</a>
-                <a href="#contact" class="nav-optional">Contact</a>
-                <a href="https://github.com/91rdcarvalho" aria-label="GitHub"><i class="fab fa-github"></i></a>
+        <div class="wrap">
+            <a class="brand" href="index.html"><img src="Images/mark.svg" alt="" width="26" height="26">Ricardo Carvalho</a>
+            <nav aria-label="Main">
+                <a href="#work">Work</a>
+                <a href="#publications">Publications</a>
+                <a href="#experience" class="nav-optional">Experience</a>
             </nav>
         </div>
     </header>
 
-    <main>
-        <!-- Hero -->
+    <main class="wrap">
         <section class="hero">
-            <div class="container">
-                <img class="hero-photo" src="Images/Foto_eu.jpg" alt="Ricardo Carvalho">
+            <div>
+                <p class="kicker">AI researcher and developer · PhD, FEUP</p>
+                <h1>I build LLM and multi-agent systems, and test them until their answers can be trusted.</h1>
+                <p class="lead">I'm a PhD student in Informatics Engineering (Artificial Intelligence) at the University of Porto. I came to AI from statistics and data analysis, after eight years delivering data projects for organisations in several countries. Now I apply LLMs and agents to real problems in different fields, with evaluation built in from the start.</p>
+                <p class="fields"><span>Applied in</span> official statistics · industrial procurement · political science · marketing analytics</p>
+                <p class="links">
+                    <a href="https://github.com/91rdcarvalho">GitHub</a>
+                    <a href="https://www.linkedin.com/in/ricardo-carvalho-450210118/">LinkedIn</a>
+                    <a href="mailto:91r.dcarvalho@gmail.com">Email</a>
+                </p>
+            </div>
+            <img class="photo" src="Images/Foto_eu.jpg" alt="Ricardo Carvalho">
+        </section>
+
+        <section id="work" class="section">
+            <h2>Selected work</h2>
+            <p class="sub">Projects with code, data and evaluation you can inspect.</p>
+
+            <article class="project">
+                <a class="thumb" href="Images/mcp-demo.mp4" aria-label="Watch the demo video">
+                    <img src="Images/mcp-demo-poster.jpg" alt="Claude answering a question about party voting agreement using the MCP server">
+                </a>
                 <div>
-                    <p class="eyebrow">Data Scientist &amp; AI Researcher</p>
-                    <h1>Applied AI with LLMs, NLP and agents</h1>
-                    <p class="hero-lead">I build AI systems on a background in statistics and data analysis. PhD student at FEUP, University of Porto, researching AI for political text analysis and multi-agent systems.</p>
-                    <div class="button-row">
-                        <a class="button" href="https://github.com/91rdcarvalho"><i class="fab fa-github"></i> GitHub</a>
-                        <a class="button secondary" href="mailto:91r.dcarvalho@gmail.com"><i class="fas fa-envelope"></i> Email me</a>
-                    </div>
+                    <p class="meta">2026 · AI engineering · Open source</p>
+                    <h3>Portuguese Parliament MCP server</h3>
+                    <p>An MCP server that gives AI assistants such as Claude structured access to 7,700+ legislative initiatives and 8,600+ plenary votes. Ask how parties vote and the answer cites the record: PS and PSD agreed on <span class="result">37% of contested votes</span>, falling from 45% to 29% since 2020.</p>
+                    <ul class="tags"><li>Python</li><li>MCP SDK</li><li>SQLite FTS5</li><li>Pydantic</li><li>pytest · 35 evals</li><li>GitHub Actions</li></ul>
+                    <p class="plinks"><a href="https://github.com/91rdcarvalho/pt-parliament-mcp">Code →</a><a href="Images/mcp-demo.mp4">Demo video →</a></p>
                 </div>
-            </div>
+            </article>
+
+            <article class="project">
+                <figure class="thumb thumb-flow" aria-hidden="true">
+                    <ol>
+                        <li>Statistical output</li>
+                        <li class="ai">LLM agent assesses disclosure risk</li>
+                        <li>Rules and ML models validate</li>
+                        <li>Expert reviews the decision</li>
+                    </ol>
+                </figure>
+                <div>
+                    <p class="meta">2025 · Research · Statistics Portugal (INE)</p>
+                    <h3>AI-driven output checking for official statistics</h3>
+                    <p>A prototype that automates statistical confidentiality checks, combining LLM agents, machine learning models and rule-based validation in n8n workflows. AI decisions were validated against expert assessments. The work was graded <span class="result">20/20</span> and led to two peer-reviewed papers.</p>
+                    <ul class="tags"><li>Python</li><li>R</li><li>LLM APIs</li><li>n8n</li><li>scikit-learn</li></ul>
+                    <p class="plinks"><a href="#publications">Papers →</a></p>
+                </div>
+            </article>
+
+            <article class="project">
+                <figure class="thumb">
+                    <img src="Images/Prices apartment.png" alt="">
+                </figure>
+                <div>
+                    <p class="meta">2024 · Data analysis · Master's project</p>
+                    <h3>Can Europeans afford their own capitals?</h3>
+                    <p>Scraped Airbnb prices for EU and EFTA capitals and combined them with Eurostat indicators. Prices track GDP per capita, but affordability gaps are widest for residents of Southern and Eastern Europe.</p>
+                    <ul class="tags"><li>Python</li><li>Selenium</li><li>pandas</li><li>GeoPandas</li><li>Eurostat</li></ul>
+                    <p class="plinks"><a href="airbnb.html">Read the write-up →</a></p>
+                </div>
+            </article>
         </section>
 
-        <!-- Projects -->
-        <section id="projects" class="section">
-            <div class="container">
-                <h2 class="section-title">Projects</h2>
-                <p class="section-intro">Selected work in AI engineering and data analysis.</p>
-
-                <article class="card">
-                    <h3><a href="https://github.com/91rdcarvalho/pt-parliament-mcp">Portuguese Parliament MCP Server</a></h3>
-                    <p class="card-meta">AI engineering · Open source · 2026</p>
-                    <p class="card-summary">An MCP (Model Context Protocol) server that lets AI assistants such as Claude answer questions about the Portuguese Parliament from the official open data: legislative initiatives, how each party voted, and how often two parties vote together. Ask <em>"Do PS and Chega ever agree on housing?"</em> and the assistant answers from the voting records, citing the initiatives it used. It grew out of my PhD research on AI for political text analysis, and initiatives can be tagged with Manifesto Project policy categories predicted by ManifestoBERTa.</p>
-
-                    <div class="card-body">
-                        <figure class="demo">
-                            <video src="Images/mcp-demo.mp4" poster="Images/mcp-demo-poster.jpg" autoplay muted loop playsinline aria-label="Claude answering a question about PS and PSD voting agreement using the MCP server"></video>
-                            <figcaption>Claude Desktop using the server: PS and PSD agreed on 37% of 4,762 contested votes, falling from 45% (XIV legislature) to 29% (XVII). <a href="Images/mcp-demo.mp4">Watch full size</a></figcaption>
-                        </figure>
-                        <div>
-                            <p class="label">Main tasks</p>
-                            <ul class="task-list">
-                                <li><strong>Data pipeline:</strong> downloader for the Parliament open-data portal and a parser for 7,700+ initiatives and 8,600+ votes, including roll-call votes and deputies who broke ranks, loaded into SQLite with FTS5 full-text search.</li>
-                                <li><strong>Agent tools:</strong> five read-only tools (search, initiative details, per-party votes, party voting records, voting agreement), resources and a prompt, with typed, structured outputs.</li>
-                                <li><strong>Evaluation:</strong> 35 agent scenarios (question &rarr; expected tool &rarr; checked answer) on a real-data sample, plus 55 unit and protocol tests.</li>
-                                <li><strong>Engineering:</strong> packaged CLI, GitHub Actions CI on Python 3.10&ndash;3.13, and setup instructions for Claude Desktop.</li>
-                            </ul>
-                        </div>
+        <section id="publications" class="section">
+            <h2>Publications</h2>
+            <p class="sub">Peer-reviewed papers from my work with Statistics Portugal.</p>
+            <ul class="pubs">
+                <li>
+                    <span class="yr">2026</span>
+                    <div>
+                        <p class="pt"><a href="https://doi.org/10.1109/COMPSAC69091.2026.00035">Designing LLM Agents for Output Checking in Research Data Centers: Disclosure Risk and Output Validation</a></p>
+                        <p class="pv">Ashofteh, A., <strong>Carvalho, R.</strong>, &amp; Campos, P. · IEEE COMPSAC 2026, pp. 189–195</p>
                     </div>
-
-                    <div class="card-footer">
-                        <ul class="tags" aria-label="Tools">
-                            <li>Python</li><li>MCP Python SDK</li><li>Pydantic</li><li>SQLite / FTS5</li><li>pytest</li><li>GitHub Actions</li>
-                        </ul>
-                        <a class="button small" href="https://github.com/91rdcarvalho/pt-parliament-mcp"><i class="fab fa-github"></i> View on GitHub</a>
+                </li>
+                <li>
+                    <span class="yr">2025</span>
+                    <div>
+                        <p class="pt"><a href="https://doi.org/10.1007/978-3-032-10721-3_27">AI-Driven Output Checking for Official Statistics: Leveraging LLMs and Workflow Automation</a></p>
+                        <p class="pv"><strong>Carvalho, R.</strong>, Campos, P., &amp; Ashofteh, A. · CISTI 2025</p>
                     </div>
-                </article>
-
-                <article class="card">
-                    <h3><a href="airbnb.html">Prices of Airbnb in Europe</a></h3>
-                    <p class="card-meta">Data analysis · Master's project</p>
-                    <p class="card-summary">How affordable is it for Europeans to stay in their own capital? This study combines Eurostat economic indicators with Airbnb prices scraped across EU and EFTA capitals. Prices correlate strongly with GDP per capita, and residents of Southern and Eastern European countries face the biggest barriers to domestic tourism.</p>
-
-                    <div class="card-body">
-                        <div class="card-visual">
-                            <img src="Images/Prices apartment.png" alt="Average price of an Airbnb apartment in European capitals">
-                        </div>
-                        <div>
-                            <p class="label">Main tasks</p>
-                            <ul class="task-list">
-                                <li><strong>Data collection:</strong> web scraping Airbnb listings and using the Eurostat API for economic indicators.</li>
-                                <li><strong>Cleaning and integration:</strong> merging the Airbnb and Eurostat datasets into one analysis-ready table.</li>
-                                <li><strong>Statistical analysis:</strong> correlations between GDP per capita and accommodation prices.</li>
-                                <li><strong>Visualisation:</strong> charts and maps of accommodation costs and purchasing power across Europe.</li>
-                            </ul>
-                        </div>
-                    </div>
-
-                    <div class="card-footer">
-                        <ul class="tags" aria-label="Tools">
-                            <li>Python</li><li>Selenium</li><li>Beautiful Soup</li><li>Pandas</li><li>Matplotlib</li><li>Seaborn</li><li>GeoPandas</li>
-                        </ul>
-                        <a class="button small secondary" href="airbnb.html">Read more &rarr;</a>
-                    </div>
-                </article>
-            </div>
+                </li>
+            </ul>
         </section>
 
-        <!-- About -->
-        <section id="about" class="section alt">
-            <div class="container about-grid">
-                <div class="about-text">
-                    <h2 class="section-title">About</h2>
-                    <p>I build applied AI systems with LLMs, NLP and multi-agent workflows, coming from a background in statistics and data analysis. I am a PhD student at FEUP (University of Porto), researching AI for political text analysis and multi-agent systems.</p>
-                    <p>I completed the European Master in Official Statistics (EMOS) in Modeling, Data Analysis and Decision Support Systems at the University of Porto, with a final grade of 18/20. My dissertation came from a research internship at Statistics Portugal, where I built a prototype that automates disclosure-risk assessment with LLMs and machine learning. It was graded 20/20 and led to two published papers.</p>
-                    <p>Until November 2026, I was a research fellow at FEP, designing multi-agent systems that combine LLM-based data structuring with predictive and matching models for procurement and production management.</p>
-                    <p>I co-founded Agencia Soen, where I have led data-driven projects for 60+ organisations in several countries. An earlier Master's in Marketing and Communication still shapes how I work: start from the decision the data has to support.</p>
+        <section id="experience" class="section">
+            <div class="two">
+                <div>
+                    <h2>Experience</h2>
+                    <ul class="timeline">
+                        <li><span class="d">2025–2026</span><div><p class="r">Research fellow, AI/ML for procurement and production</p><p class="o">FEP, University of Porto · Multi-agent framework for supplier recommendation and negotiation, LLM extraction pipelines, features from CAD models</p></div></li>
+                        <li><span class="d">2025</span><div><p class="r">Data science intern</p><p class="o">Statistics Portugal (INE) · AI framework for statistical confidentiality checks</p></div></li>
+                        <li><span class="d">2018–now</span><div><p class="r">Co-founder, data analytics</p><p class="o">Agência Soen · Analytics, automation and reporting for 60+ international clients</p></div></li>
+                        <li><span class="d">2017–2018</span><div><p class="r">National coordinator, donor loyalty</p><p class="o">TECHO, Argentina · Python pipelines for data on 100,000+ donors and volunteers</p></div></li>
+                    </ul>
                 </div>
-                <aside class="about-aside">
-                    <p class="label">Skills</p>
-                    <ul class="tags">
-                        <li>Python</li><li>LLMs &amp; agents</li><li>NLP / transformers</li><li>MCP</li><li>SQL</li><li>Statistical modelling</li><li>R</li>
+                <div>
+                    <h2>Education</h2>
+                    <ul class="timeline">
+                        <li><span class="d">2025–now</span><div><p class="r">PhD, Informatics Engineering (AI)</p><p class="o">FEUP, University of Porto · First-year average 18/20</p></div></li>
+                        <li><span class="d">2023–2025</span><div><p class="r">MSc, Modeling, Data Analysis and Decision Support Systems</p><p class="o">FEP, University of Porto · European Master in Official Statistics · 18/20, dissertation 20/20</p></div></li>
+                        <li><span class="d">2016–2018</span><div><p class="r">Master in Marketing and Communication</p><p class="o">Universidad de San Andrés, Buenos Aires</p></div></li>
+                        <li><span class="d">2012–2015</span><div><p class="r">BA in Music Production and Technologies</p><p class="o">ESMAE, Porto · First in class</p></div></li>
                     </ul>
-                    <p class="label">Education</p>
-                    <ul class="fact-list">
-                        <li>PhD student, FEUP</li>
-                        <li>MSc EMOS, University of Porto (18/20)</li>
-                        <li>MSc Marketing and Communication</li>
-                    </ul>
-                </aside>
+                    <p class="skills"><span>Tools</span> Python, R, SQL, JavaScript · PyTorch, Hugging Face, scikit-learn, spaCy · OpenAI and Mistral APIs, MCP, Mesa · n8n, Docker, Git</p>
+                    <p class="skills"><span>Languages</span> Portuguese, English, Spanish, Italian</p>
+                </div>
             </div>
         </section>
     </main>
 
-    <footer id="contact" class="site-footer">
-        <div class="container">
-            <h2>Get in touch</h2>
-            <ul class="contact-list">
-                <li><i class="fas fa-envelope"></i><a href="mailto:91r.dcarvalho@gmail.com">91r.dcarvalho@gmail.com</a></li>
-                <li><i class="fab fa-github"></i><a href="https://github.com/91rdcarvalho">github.com/91rdcarvalho</a></li>
-            </ul>
-            <p class="copyright">&copy; 2026 Ricardo Carvalho</p>
+    <footer class="site-footer">
+        <div class="wrap">
+            <span>© 2026 Ricardo Carvalho · Porto</span>
+            <span class="flinks"><a href="mailto:91r.dcarvalho@gmail.com">Email</a><a href="https://github.com/91rdcarvalho">GitHub</a><a href="https://www.linkedin.com/in/ricardo-carvalho-450210118/">LinkedIn</a></span>
         </div>
     </footer>
 </body>

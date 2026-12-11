@@ -3,76 +3,65 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Prices of Airbnb in Europe · Ricardo Carvalho</title>
+    <title>Can Europeans afford their own capitals? · Ricardo Carvalho</title>
     <meta name="description" content="How capable are Europeans of paying for accommodation in their own capitals? A data analysis combining Airbnb prices and Eurostat indicators.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
     <link rel="stylesheet" href="style.css">
-    <link rel="icon" href="favicon.png" type="image/png">
-    <link rel="icon" href="favicon.ico" type="image/x-icon">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="favicon.png" type="image/png" sizes="32x32">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
 </head>
 <body>
     <header class="site-header">
-        <div class="container">
-            <a class="brand" href="index.html">Ricardo Carvalho</a>
-            <nav class="site-nav" aria-label="Main">
-                <a href="index.html#projects">Projects</a>
-                <a href="index.html#about">About</a>
-                <a href="#contact" class="nav-optional">Contact</a>
-                <a href="https://github.com/91rdcarvalho" aria-label="GitHub"><i class="fab fa-github"></i></a>
+        <div class="wrap">
+            <a class="brand" href="index.html"><img src="Images/mark.svg" alt="" width="26" height="26">Ricardo Carvalho</a>
+            <nav aria-label="Main">
+                <a href="index.html#work">Work</a>
+                <a href="index.html#publications">Publications</a>
+                <a href="index.html#experience" class="nav-optional">Experience</a>
             </nav>
         </div>
     </header>
 
-    <main>
+    <main class="wrap">
         <section class="page-header">
-            <div class="container">
-                <a class="back-link" href="index.html#projects">&larr; All projects</a>
-                <p class="eyebrow">Data analysis · Master's project</p>
-                <h1>Prices of Airbnb in Europe</h1>
-                <p class="hero-lead">How capable are Europeans of paying for accommodation in their own capitals?</p>
-            </div>
+            <a class="back-link" href="index.html#work">&larr; All work</a>
+            <p class="kicker">2024 · Data analysis · Master's project</p>
+            <h1>Can Europeans afford their own capitals?</h1>
+            <p class="lead">Airbnb prices across EU and EFTA capitals, compared with what residents of each country earn.</p>
         </section>
 
         <section class="section">
-            <div class="container">
                 <div class="prose">
                     <p>This study examines whether Europeans can afford accommodation in their own capitals, focusing on the gap between purchasing power and accommodation costs across EU and EFTA countries. Using data from Eurostat and Airbnb, we combined economic indicators with real-time accommodation prices.</p>
                     <p>Prices are strongly correlated with GDP per capita, with wealthier countries generally showing higher prices. But the ability to afford domestic tourism differs widely between countries: residents of Southern and Eastern European countries face the greatest challenges.</p>
                 </div>
 
-                    <figure class="figure">
-                        <img src="Images/Prices apartment.png" alt="Average price of an Airbnb apartment in European capitals">
-                        <figcaption>Average price of an Airbnb apartment in European capitals.</figcaption>
-                    </figure>
-                    <figure class="figure figure-tall">
-                        <img src="Images/density_plots.png" alt="Density plots of Airbnb prices in European capitals">
-                        <figcaption>Distribution of Airbnb prices by capital.</figcaption>
-                    </figure>
-
                 <figure class="figure">
-                    <img src="Images/contry_vs_country.png" alt="Ratio of accommodation prices to GDP per capita, compared between countries">
-                    <figcaption>Prices vs. GDP per capita index: how accommodation costs compare with purchasing power across countries.</figcaption>
+                    <img src="Images/Prices apartment.png" alt="Average price of an Airbnb apartment in European capitals">
+                    <figcaption>Average price of an Airbnb apartment in European capitals.</figcaption>
+                </figure>
+                <figure class="figure figure-tall">
+                    <img src="Images/density_plots.png" alt="Density plots of Airbnb prices in European capitals">
+                    <figcaption>Distribution of Airbnb prices by capital.</figcaption>
                 </figure>
 
-                <p class="label">Tools</p>
-                <ul class="tags">
-                    <li>Python</li><li>Selenium</li><li>Beautiful Soup</li><li>Pandas</li><li>Matplotlib</li><li>Seaborn</li><li>GeoPandas</li>
-                </ul>
-            </div>
+                <figure class="figure">
+                <img src="Images/contry_vs_country.png" alt="Ratio of accommodation prices to GDP per capita, compared between countries">
+                <figcaption>Prices vs. GDP per capita index: how accommodation costs compare with purchasing power across countries.</figcaption>
+                </figure>
+
+
+            <ul class="tags"><li>Python</li><li>Selenium</li><li>Beautiful Soup</li><li>pandas</li><li>Matplotlib</li><li>Seaborn</li><li>GeoPandas</li></ul>
         </section>
     </main>
 
-    <footer id="contact" class="site-footer">
-        <div class="container">
-            <h2>Get in touch</h2>
-            <ul class="contact-list">
-                <li><i class="fas fa-envelope"></i><a href="mailto:91r.dcarvalho@gmail.com">91r.dcarvalho@gmail.com</a></li>
-                <li><i class="fab fa-github"></i><a href="https://github.com/91rdcarvalho">github.com/91rdcarvalho</a></li>
-            </ul>
-            <p class="copyright">&copy; 2026 Ricardo Carvalho</p>
+    <footer class="site-footer">
+        <div class="wrap">
+            <span>© 2026 Ricardo Carvalho · Porto</span>
+            <span class="flinks"><a href="mailto:91r.dcarvalho@gmail.com">Email</a><a href="https://github.com/91rdcarvalho">GitHub</a><a href="https://www.linkedin.com/in/ricardo-carvalho-450210118/">LinkedIn</a></span>
         </div>
     </footer>
 </body>
