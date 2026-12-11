@@ -55,7 +55,7 @@
                 <div>
                     <p class="meta">2026 · AI engineering · Open source</p>
                     <h3>Portuguese Parliament MCP server</h3>
-                    <p>An MCP server that gives AI assistants such as Claude structured access to 7,700+ legislative initiatives and 8,600+ plenary votes, with cited answers: PS and PSD agreed on 37% of contested votes, falling from 45% to 29% since 2020. Hybrid retrieval (BM25 + local embeddings) over 110,000 passages of full text raised Recall@10 on a content-question eval from <span class="result">0.17 to 0.73</span>.</p>
+                    <p>An MCP server that gives AI assistants such as Claude structured access to 7,700+ legislative initiatives and 8,600+ plenary votes, with cited answers: PS and PSD agreed on 37% of contested votes, falling from 45% to 29% since 2020. Hybrid retrieval (BM25 + local E5 embeddings) over 110,000 passages of full text finds the right initiative in the top 10 for <span class="result">85% of 104 test questions</span>, up from 45% with title search, with bootstrap intervals to show the gain is real.</p>
                     <ul class="tags"><li>Python</li><li>MCP SDK</li><li>RAG · hybrid search</li><li>Embeddings</li><li>SQLite FTS5</li><li>Retrieval evals</li><li>pytest</li><li>GitHub Actions</li></ul>
                     <p class="plinks"><a href="https://github.com/91rdcarvalho/pt-parliament-mcp">Code →</a><a href="Images/mcp-demo.mp4">Demo video →</a></p>
                 </div>
