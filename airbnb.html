@@ -30,31 +30,52 @@
             <a class="back-link" href="index.html#work">&larr; All work</a>
             <p class="kicker">2024 · Data analysis · Master's project</p>
             <h1>Can Europeans afford their own capitals?</h1>
-            <p class="lead">Airbnb prices across EU and EFTA capitals, compared with what residents of each country earn.</p>
+            <p class="lead">34,444 Airbnb listings from 31 European capitals, compared with what residents of each country earn.</p>
+            <p class="byline">With Ana Sofia Brito · Official Statistics Systems, European Master in Official Statistics, University of Porto</p>
         </section>
 
         <section class="section">
-                <div class="prose">
-                    <p>This study examines whether Europeans can afford accommodation in their own capitals, focusing on the gap between purchasing power and accommodation costs across EU and EFTA countries. Using data from Eurostat and Airbnb, we combined economic indicators with real-time accommodation prices.</p>
-                    <p>Prices are strongly correlated with GDP per capita, with wealthier countries generally showing higher prices. But the ability to afford domestic tourism differs widely between countries: residents of Southern and Eastern European countries face the greatest challenges.</p>
-                </div>
+            <div class="prose">
+                <h2>The question</h2>
+                <p>Platforms like Airbnb have changed tourism and housing across Europe, but GDP per capita still varies widely between EU and EFTA countries. We asked how easily residents of each country can afford to stay in their own capital, using recent prices rather than perception.</p>
+                <h2>What we found</h2>
+                <ul class="findings">
+                    <li><strong>Prices follow wealth.</strong> The average nightly price is strongly correlated with GDP per capita (Spearman 0.74), from €353 in Amsterdam to €77 in Riga.</li>
+                    <li><strong>Affordability does not.</strong> Dividing each capital's average price by the country's GDP per capita, Portugal has the highest ratio (9.65), followed by Italy, France and Spain. Liechtenstein has the lowest (1.16).</li>
+                    <li><strong>Southern and Eastern Europeans face the biggest gap</strong> between what a stay in their capital costs and what they earn.</li>
+                </ul>
+            </div>
 
-                <figure class="figure">
-                    <img src="Images/Prices apartment.png" alt="Average price of an Airbnb apartment in European capitals">
-                    <figcaption>Average price of an Airbnb apartment in European capitals.</figcaption>
-                </figure>
-                <figure class="figure figure-tall">
-                    <img src="Images/density_plots.png" alt="Density plots of Airbnb prices in European capitals">
-                    <figcaption>Distribution of Airbnb prices by capital.</figcaption>
-                </figure>
+            <figure class="figure">
+                <img src="Images/Prices apartment.png" alt="Average price of an Airbnb apartment in European capitals">
+                <figcaption>Average price of an Airbnb apartment in European capitals.</figcaption>
+            </figure>
 
-                <figure class="figure">
+            <div class="prose">
+                <h2>How it was built</h2>
+                <p>We followed the Generic Statistical Business Process Model (GSBPM), the framework used by national statistics offices, from specifying needs to evaluation.</p>
+                <ol class="steps">
+                    <li><strong>Scraping Airbnb with Selenium and Beautiful Soup.</strong> Airbnb shows at most 15 pages (about 270 listings) per search, ranked by an algorithm nobody outside Airbnb can see. To get past the cap and reduce that ranking bias, the scraper reads each city's price range and splits it into five bins, then searches each bin separately. Every search used the same dates and group size (two adults, a five-night stay in October, outside peak season).</li>
+                    <li><strong>Official data from the Eurostat API.</strong> Six datasets: participation in tourism, trip expenditure, inability to afford a week's holiday (EU-SILC), nights spent in tourist accommodation, GDP and population. Missing years were left out rather than filled in from another year, because COVID distorted 2020–2022.</li>
+                    <li><strong>City data from Wikipedia.</strong> A second scraper collected area, population and density. It handles page layouts that differ from city to city.</li>
+                    <li><strong>Cleaning and integration.</strong> Parsed prices, scores and listing types from raw text, then joined all sources on ISO 3166 country codes.</li>
+                    <li><strong>Statistical disclosure control in R.</strong> So that no individual property could be identified, we suppressed rare city and property-type combinations (sdcTable) and capped prices at each city's 10th and 90th percentiles (sdcMicro).</li>
+                    <li><strong>Analysis and maps.</strong> Spearman correlations, a price-to-GDP-per-capita ratio for each country, and maps with GeoPandas.</li>
+                </ol>
+            </div>
+
+            <figure class="figure figure-tall">
+                <img src="Images/density_plots.png" alt="Density plots of Airbnb prices in European capitals">
+                <figcaption>Distribution of nightly prices by capital, after disclosure control.</figcaption>
+            </figure>
+
+            <figure class="figure">
                 <img src="Images/contry_vs_country.png" alt="Ratio of accommodation prices to GDP per capita, compared between countries">
-                <figcaption>Prices vs. GDP per capita index: how accommodation costs compare with purchasing power across countries.</figcaption>
-                </figure>
+                <figcaption>Average price compared with GDP per capita: how accommodation costs compare with purchasing power across countries.</figcaption>
+            </figure>
 
-
-            <ul class="tags"><li>Python</li><li>Selenium</li><li>Beautiful Soup</li><li>pandas</li><li>Matplotlib</li><li>Seaborn</li><li>GeoPandas</li></ul>
+            <p class="label">Tools</p>
+            <ul class="tags"><li>Python</li><li>Selenium</li><li>Beautiful Soup</li><li>Eurostat API</li><li>pandas</li><li>GeoPandas</li><li>Matplotlib</li><li>Seaborn</li><li>R</li><li>sdcMicro</li><li>sdcTable</li></ul>
         </section>
     </main>
 
