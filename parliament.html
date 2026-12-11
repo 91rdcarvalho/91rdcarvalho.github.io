@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portuguese Parliament MCP server · Ricardo Carvalho</title>
+    <meta name="description" content="An MCP server that lets AI assistants answer questions about Portuguese legislative initiatives and votes, with hybrid retrieval over their full text and a retrieval evaluation.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="favicon.png" type="image/png" sizes="32x32">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+</head>
+<body>
+    <header class="site-header">
+        <div class="wrap">
+            <a class="brand" href="index.html"><img src="Images/mark.svg" alt="" width="26" height="26">Ricardo Carvalho</a>
+            <nav aria-label="Main">
+                <a href="index.html#work">Work</a>
+                <a href="index.html#publications">Publications</a>
+                <a href="index.html#experience" class="nav-optional">Experience</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="wrap">
+        <section class="page-header">
+            <a class="back-link" href="index.html#work">&larr; All work</a>
+            <p class="kicker">2026 · AI engineering · Open source</p>
+            <h1>Asking an AI assistant what Parliament actually voted</h1>
+            <p class="lead">An MCP server that gives assistants such as Claude structured access to 7,768 legislative initiatives and 8,651 plenary votes of the Portuguese Parliament, with search over their full text, so answers come with sources.</p>
+            <p class="plinks"><a href="https://github.com/91rdcarvalho/pt-parliament-mcp">Code on GitHub →</a></p>
+        </section>
+
+        <section class="section">
+            <figure class="figure">
+                <video controls preload="none" poster="Images/mcp-demo-poster.jpg" src="Images/mcp-demo.mp4"></video>
+                <figcaption>Claude Desktop using the server to answer a question about how often two parties vote together.</figcaption>
+            </figure>
+
+            <div class="prose">
+                <h2>The problem</h2>
+                <p>Parliament publishes everything as open data, but questions like "how often do PS and PSD vote together?" or "who proposed limits on short-term rentals?" still mean reading large JSON files and documents. Language models answer these questions fluently and often wrongly. The Model Context Protocol (MCP) lets an assistant call tools instead of guessing: this server is those tools.</p>
+
+                <h2>What it does</h2>
+                <ul class="findings">
+                    <li><strong>Six read-only tools</strong>: search by title or by full text, an initiative's full record, per-party votes with deputies who broke ranks, a party's voting record, and agreement between two parties. Each returns typed, structured output the assistant can cite.</li>
+                    <li><strong>Voting statistics with clear definitions.</strong> Each initiative gets one main vote (the final vote, or else the vote on general principles), and procedural votes are left out. For example, PS and PSD agreed on 37% of contested votes, falling from 45% in the XIV legislature to 29% in the XVII.</li>
+                    <li><strong>Everything runs locally</strong> from one SQLite file. No calls to external AI services.</li>
+                </ul>
+
+                <h2>How retrieval works</h2>
+                <p>Titles alone rarely say what an initiative is about, so the server also searches the full text: about 7,200 texts I had extracted from the official documents for my PhD research.</p>
+            </div>
+
+            <figure class="figure">
+                <ol class="pipeline" aria-label="Retrieval pipeline">
+                    <li>Initiative texts<span>7,244 documents</span></li>
+                    <li>Passages<span>110-word windows, 109,548 in total</span></li>
+                    <li class="split"><b>Keyword index</b><span>BM25, SQLite FTS5</span><b>Embeddings</b><span>multilingual E5, computed locally</span></li>
+                    <li>Rank fusion<span>reciprocal rank fusion</span></li>
+                    <li>Best passage per initiative<span>returned for the assistant to quote</span></li>
+                </ol>
+            </figure>
+
+            <div class="prose">
+                <p>Keyword search is good at exact names, numbers and laws; embeddings are good at questions phrased in different words from the text. Hybrid search runs both and merges the rankings, so it doesn't have to choose.</p>
+
+                <h2>How it's evaluated</h2>
+                <p>I wrote 104 questions about randomly sampled initiatives: 75 that describe what an initiative is about in everyday words, and 29 that mention a specific detail, such as a law number or a place. A question counts as answered if the right initiative is in the top 10 results. Brackets are 95% bootstrap intervals.</p>
+            </div>
+
+            <div class="table-wrap">
+                <table class="data-table">
+                    <thead><tr><th>Method</th><th>Right initiative in top 10</th><th>Ranked first</th></tr></thead>
+                    <tbody>
+                        <tr><td>Title search</td><td>45% <span class="ci">[36–55]</span></td><td>20% <span class="ci">[12–28]</span></td></tr>
+                        <tr><td>Keyword search, full text</td><td>75% <span class="ci">[66–83]</span></td><td>36% <span class="ci">[26–45]</span></td></tr>
+                        <tr><td>Embeddings only (E5)</td><td>75% <span class="ci">[66–83]</span></td><td>35% <span class="ci">[26–44]</span></td></tr>
+                        <tr class="best"><td>Hybrid (keyword + E5)</td><td>85% <span class="ci">[77–91]</span></td><td>40% <span class="ci">[31–50]</span></td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="prose">
+                <ul class="findings">
+                    <li><strong>Full text matters most</strong>: from 45% to 85% of questions answered.</li>
+                    <li><strong>Hybrid beats keyword search alone</strong> by 10 points [5–15], comparing the two on the same questions. The gain comes from questions phrased in everyday words.</li>
+                    <li><strong>The embedding model matters.</strong> With a fast static model, hybrid search was no better than keyword search. A transformer trained for retrieval was, at the cost of 45 minutes of indexing instead of one.</li>
+                    <li><strong>Limits.</strong> I wrote the questions from each initiative's text, which may favour keyword search, and only one initiative counts as the right answer, so the scores are lower bounds.</li>
+                </ul>
+                <p>The assistant side is tested too: 65 unit tests and 35 agent scenarios that check the tools return the right facts, run on every change with GitHub Actions.</p>
+
+                <h2>What I'd do next</h2>
+                <ul class="findings">
+                    <li>Broad topic questions with several relevant initiatives, judged by people, to measure ranking quality (nDCG).</li>
+                    <li>A reranking model on the top results, compared on the same questions.</li>
+                    <li>Party positions estimated from the text, using the policy-topic classifications from my research.</li>
+                </ul>
+            </div>
+
+            <p class="label">Tools</p>
+            <ul class="tags"><li>Python</li><li>MCP SDK</li><li>SQLite FTS5</li><li>sentence-transformers</li><li>multilingual E5</li><li>fastembed</li><li>NumPy</li><li>Pydantic</li><li>pytest</li><li>GitHub Actions</li></ul>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="wrap">
+            <span>© 2026 Ricardo Carvalho · Porto</span>
+            <span class="flinks"><a href="mailto:91r.dcarvalho@gmail.com">Email</a><a href="https://github.com/91rdcarvalho">GitHub</a><a href="https://www.linkedin.com/in/ricardo-carvalho-450210118/">LinkedIn</a></span>
+        </div>
+    </footer>
+</body>
+</html>
